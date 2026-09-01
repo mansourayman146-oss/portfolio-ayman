@@ -5124,3 +5124,136 @@ body.light-mode .contact-form textarea:-webkit-autofill:focus {
 body.light-mode .contact-form label {
     color: #000000 !important;
 }
+
+
+@media (max-width: 1050px) {
+
+    .projects-section,
+    .timeline-section {
+        min-height: auto !important;
+    }
+
+    .projects-section {
+        padding-top: 40px !important;
+        padding-bottom: 20px !important;
+        margin: 0 !important;
+    }
+
+    .projects-grid {
+        gap: 18px !important;
+        margin: 0 !important;
+    }
+
+    .timeline-section {
+        padding-top: 20px !important;
+        padding-bottom: 40px !important;
+        margin: 0 !important;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE - REDUCE SPACE BETWEEN ALL CARDS
+===================================================== */
+
+@media (max-width: 1050px) {
+
+    /* تقليل الـ gap بين الكروت */
+    .about-container,
+    .about-stats,
+    .skills-container,
+    .skills-grid,
+    .projects-container,
+    .projects-grid,
+    .timeline-container,
+    .timeline-grid,
+    .contact-container {
+        gap: 15px !important;
+    }
+
+
+    /* إزالة أي مسافات إضافية من الكروت */
+    .about-card,
+    .stat-card,
+    .skill-card,
+    .project-card,
+    .timeline-card,
+    .contact-card {
+        margin: 0 !important;
+    }
+
+
+    /* منع الـ margin من آخر كارت */
+    .about-card:last-child,
+    .stat-card:last-child,
+    .skill-card:last-child,
+    .project-card:last-child,
+    .timeline-card:last-child,
+    .contact-card:last-child {
+        margin-bottom: 0 !important;
+    }
+}
+
+
+/* موبايل */
+@media (max-width: 650px) {
+
+    .about-container,
+    .about-stats,
+    .skills-container,
+    .skills-grid,
+    .projects-container,
+    .projects-grid,
+    .timeline-container,
+    .timeline-grid,
+    .contact-container {
+        gap: 10px !important;
+    }
+
+}
+
+
+
+@media (max-width: 650px) {
+
+    .about-section,
+    .skills-section,
+    .projects-section,
+    .timeline-section,
+    .contact-section {
+        min-height: auto !important;
+        padding-top: 40px !important;
+        padding-bottom: 40px !important;
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE - REDUCE SPACE BETWEEN HERO & ABOUT
+===================================================== */
+
+@media (max-width: 1050px) {
+
+    .hero {
+        padding-bottom: 15px !important;
+    }
+
+    .about-section {
+        padding-top: 15px !important;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .hero {
+        padding-bottom: 10px !important;
+    }
+
+    .about-section {
+        padding-top: 10px !important;
+    }
+
+}
