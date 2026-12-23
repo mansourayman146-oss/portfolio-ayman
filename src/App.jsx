@@ -459,20 +459,40 @@ function Timeline() {
 function Contact({ onCopyEmail }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
+  const submissionInProgress = useRef(false);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (submissionInProgress.current) return;
+
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const message = String(formData.get("message") || "").trim();
     const directEmail = new URLSearchParams({
-      subject: `Portfolio message from ${formData.get("name")}`,
-      body: `${formData.get("message")}\n\nFrom: ${formData.get("name")} (${formData.get("email")})`
+      subject: `Portfolio message from ${name}`,
+      body: `${message}\n\nFrom: ${name} (${email})`
     });
+
+    if (!name || !message) {
+      setSubmitStatus({
+        type: "error",
+        message: "Please enter your name and a message without leaving either field blank."
+      });
+      form.elements[name ? "message" : "name"].focus();
+      return;
+    }
+
+    formData.set("name", name);
+    formData.set("email", email);
+    formData.set("message", message);
+    submissionInProgress.current = true;
     setIsSubmitting(true);
     setSubmitStatus(null);
 
     try {
-      const response = await fetch("/api/send", {
+      const response = await fetch("https://formspree.io/f/mgayplrg", {
         method: "POST",
         headers: {
           Accept: "application/json",
@@ -480,21 +500,35 @@ function Contact({ onCopyEmail }) {
         },
         body: JSON.stringify(Object.fromEntries(formData.entries()))
       });
-      const result = await response.json();
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error("The contact service returned an invalid response. Please try again.");
+      }
 
       if (!response.ok) {
-        throw new Error(result.error || "The email service could not confirm delivery.");
+        const details = Array.isArray(result.errors)
+          ? result.errors.map((error) => error.message).join(" ")
+          : "";
+        throw new Error(details || "The message could not be sent. Please try again.");
       }
 
       form.reset();
-      setSubmitStatus({ type: "success", message: "Message submitted. Thank you for reaching out!" });
-    } catch {
+      setSubmitStatus({
+        type: "success",
+        message: "Thank you for your message! It has been sent successfully."
+      });
+    } catch (error) {
       setSubmitStatus({
         type: "error",
-        message: "Your message could not be sent. Use this link to email me instead.",
+        message: error instanceof TypeError
+          ? "Unable to connect right now. Please try again or email me directly."
+          : `${error.message} You can also email me directly.`,
         fallbackHref: `mailto:masnourayman146@gmail.com?${directEmail.toString()}`
       });
     } finally {
+      submissionInProgress.current = false;
       setIsSubmitting(false);
     }
   };
@@ -527,11 +561,11 @@ function Contact({ onCopyEmail }) {
           <div className="contact-form-wrapper">
             <form
               className="contact-form"
-              action="/api/send"
+              action="https://formspree.io/f/mgayplrg"
               method="POST"
               onSubmit={handleSubmit}
             >
-              <input type="text" name="_honey" tabIndex={-1} autoComplete="off" style={{ display: "none" }} />
+              <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" style={{ display: "none" }} />
               <div className="form-group">
                 <label htmlFor="name">Name</label>
                 <input type="text" id="name" name="name" placeholder="Your Full Name" required autoComplete="name" />
