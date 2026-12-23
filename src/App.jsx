@@ -225,10 +225,20 @@ function Hero({ isProfileVisible, onShowProfile, onShowCode, onCopyCode }) {
           </p>
           <div className="hero-buttons">
             <a href="#projects" className="primary-btn">
-              View My Work <Icon name="fa-arrow-right" />
+              View My Work <Icon name="fa-arrow-up-right-from-square" />
             </a>
-            <a href={resumeFile} className="secondary-btn" download="Ayman_Mansour_CV.pdf">
-              Download Resume <Icon name="fa-download" />
+            <a href="#contact" className="secondary-btn contact-cta-btn">
+              Start your project <Icon name="fa-paper-plane" />
+            </a>
+            <a
+              href={resumeFile}
+              className="resume-icon-btn"
+              download="Ayman_Mansour_CV.pdf"
+              aria-label="Download CV"
+              title="Download CV"
+            >
+              <span>CV</span>
+              <Icon name="fa-arrow-down" />
             </a>
           </div>
         </div>
