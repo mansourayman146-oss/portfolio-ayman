@@ -5236,11 +5236,11 @@ body.light-mode .contact-form label {
 @media (max-width: 1050px) {
 
     .hero {
-        padding-bottom: 15px !important;
+        padding-bottom: 0 !important;
     }
 
     .about-section {
-        padding-top: 15px !important;
+        padding-top: 0 !important;
     }
 
 }
@@ -5249,11 +5249,11 @@ body.light-mode .contact-form label {
 @media (max-width: 650px) {
 
     .hero {
-        padding-bottom: 10px !important;
+        padding-bottom: 0 !important;
     }
 
     .about-section {
-        padding-top: 10px !important;
+        padding-top: 0 !important;
     }
 
 }
