@@ -26,7 +26,7 @@ const skills = [
     tags: ["C++", "Python", "JavaScript", "TypeScript"]
   },
   {
-    title: "Core CS",
+    title: "Core IT",
     icon: "fa-diagram-project",
     tags: ["OOP", "Data Structures", "Algorithms", "Networks", "Databases (SQL)"]
   },
@@ -71,7 +71,7 @@ const projects = [
 
 const milestones = [
   {
-    title: "Bachelor of Computer Science",
+    title: "Bachelor of Information Technology",
     subtitle: "South Valley University (Qena)",
     date: "2024 — 2028",
     description:
@@ -219,7 +219,7 @@ function Hero({ isProfileVisible, onShowProfile, onShowCode, onCopyCode }) {
           <p className="hero-status"><span /> Open to opportunities</p>
           <p className="hello">Hi, I’m</p>
           <h1><span>Ayman</span> Mansour</h1>
-          <h2>Front-End Developer &amp;<br />Computer Science Student</h2>
+          <h2>Front-End Developer &amp;<br />Information Technology Student</h2>
           <p className="description">
             Engineering modern, interactive web experiences with a focus on performance, scalable architecture, and pixel-perfect UI. Bridging the gap between design and deep technical execution.
           </p>
