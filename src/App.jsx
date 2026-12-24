@@ -56,7 +56,7 @@ const projects = [
       "An elegant, frictionless scheduling system designed for modern clinics, featuring real-time availability synchronization and secure patient portal integration.",
     tags: ["React.js  ", "Tailwind CSS", "PostgreSQL"],
     demo: "https://doctork-kappa.vercel.app/",
-    github: "https://github.com/mansourayman146-oss/doctork"
+    github: "https://github.com/ay7anmansour/doctork"
   },
   {
     name: "Cybersecurity Awareness Tool",
@@ -559,7 +559,7 @@ function Contact({ onCopyEmail }) {
               <a href="https://www.linkedin.com/in/aymanmansournagy/" target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="LinkedIn Profile">
                 <Icon name="fa-linkedin-in" prefix="fa-brands" />
               </a>
-              <a href="https://github.com/mansourayman146-oss" target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="GitHub Profile">
+              <a href="https://github.com/ay7anmansour" target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="GitHub Profile">
                 <Icon name="fa-github" prefix="fa-brands" />
               </a>
               <button className="social-btn" type="button" aria-label="Copy email address" onClick={onCopyEmail}>
@@ -620,7 +620,7 @@ function Footer() {
           &copy; {new Date().getFullYear()} Ayman Mansour. Engineered for the modern web.
         </p>
         <div className="footer-links">
-          <a href="https://github.com/mansourayman146-oss" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/ay7anmansour" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/aymanmansournagy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="mailto:masnourayman146@gmail.com">Email</a>
         </div>
