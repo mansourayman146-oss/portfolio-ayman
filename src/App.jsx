@@ -3,7 +3,7 @@ import profilePhoto from "../assets/images/ayman-mansour.png";
 import cybersecurityImage from "../assets/images/cybersecurity.jpg";
 import tabibiImage from "../assets/images/Tabibi.png";
 import teryagImage from "../assets/images/Teryag.jpeg";
-import resumeFile from "../assets/documents/Ayman_Mansour_Nagy_CV.pdf";
+import resumeFile from "../assets/documents/Ayman_Mansour_CV.pdf";
 
 const navigation = [
   { id: "home", label: "Home", icon: "fa-house" },
